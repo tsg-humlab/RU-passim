@@ -5758,17 +5758,17 @@ class CommentResponseForm(BasicModelForm):
             instance = kwargs['instance']
 
 
-class UploadFileForm(BasicSimpleForm):
-    """This is for uploading just one file"""
+# class UploadFileForm(BasicSimpleForm):
+#     """This is for uploading just one file"""
 
-    file_source = forms.FileField(label="Specify which file should be loaded")
+#     file_source = forms.FileField(label="Specify which file should be loaded")
 
 
-class UploadFilesForm(BasicSimpleForm):
-    """This is for uploading multiple files"""
+# class UploadFilesForm(BasicSimpleForm):
+#     """This is for uploading multiple files"""
 
-    files_field = forms.FileField(label="Specify which file(s) should be loaded",
-                                  widget=forms.ClearableFileInput(attrs={'multiple': True}))
+#     files_field = forms.FileField(label="Specify which file(s) should be loaded",
+#                                   widget=forms.ClearableFileInput(attrs={'multiple': True}))
 
 
 class SearchUrlForm(BasicSimpleForm):

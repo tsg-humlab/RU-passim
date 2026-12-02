@@ -64,8 +64,9 @@ from reportlab.rl_config import defaultPageSize
 # ======= imports from my own application ======
 from passim.settings import APP_PREFIX, MEDIA_DIR, WRITABLE_DIR
 from passim.utils import ErrHandle
+from passim.basic.forms import BasicUploadFileForm, BasicUploadFilesForm
 from passim.seeker.forms import SearchCollectionForm, SearchManuForm, LibrarySearchForm, SignUpForm, \
-    AuthorSearchForm, UploadFileForm, UploadFilesForm, ManuscriptForm, SermonForm, SermonGoldForm, CommentForm, \
+    AuthorSearchForm, ManuscriptForm, SermonForm, SermonGoldForm, CommentForm, \
     SelectGoldForm, SermonGoldSameForm, SermonGoldSignatureForm, AuthorEditForm, BibRangeForm, FeastForm, \
     SermonGoldEditionForm, SermonGoldFtextlinkForm, SermonDescrGoldForm, SermonDescrSuperForm, SearchUrlForm, \
     SermonDescrSignatureForm, SermonGoldKeywordForm, SermonGoldLitrefForm, EqualGoldLinkForm, EqualGoldForm, \
@@ -2717,7 +2718,7 @@ def import_ead(request):
         oStatus = Status(user=username, type="ead", status="preparing")
         oStatus.save()
 
-        form = UploadFilesForm(request.POST, request.FILES)
+        form = BasicUploadFilesForm(request.POST, request.FILES)
         lResults = []
         if form.is_valid():
             # NOTE: from here a breakpoint may be inserted!
@@ -2835,7 +2836,7 @@ def import_ecodex(request):
                 lst_read.append(oInfo)
             return True
 
-        form = UploadFilesForm(request.POST, request.FILES)
+        form = BasicUploadFilesForm(request.POST, request.FILES)
         lResults = []
         if form.is_valid():
             # NOTE: from here a breakpoint may be inserted!
@@ -3093,7 +3094,7 @@ def import_gold(request):
         oStatus.save()
 
 
-        form = UploadFilesForm(request.POST, request.FILES)
+        form = BasicUploadFilesForm(request.POST, request.FILES)
         lResults = []
         if form.is_valid():
             # NOTE: from here a breakpoint may be inserted!
@@ -4170,7 +4171,7 @@ def import_authors(request):
 
     # Check if the user is authenticated and if it is POST
     if not request.user.is_authenticated  or request.method == 'POST':
-        form = UploadFileForm(request.POST, request.FILES)
+        form = BasicUploadFileForm(request.POST, request.FILES)
         if form.is_valid():
             # NOTE: from here a breakpoint may be inserted!
             print('valid form')
@@ -12609,7 +12610,7 @@ class ManuscriptListView(BasicList):
 
     def add_to_context(self, context, initial):
         # Add a files upload form
-        context['uploadform'] = UploadFilesForm()
+        context['uploadform'] = BasicUploadFilesForm()
 
         # Add a form to enter a URL
         context['searchurlform'] = SearchUrlForm()

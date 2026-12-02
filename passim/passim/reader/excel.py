@@ -40,7 +40,7 @@ from passim.seeker.models import Manuscript, SermonDescr, Profile, Report, Codic
 # from passim.seeker.views import app_editor
 from passim.basic.views import app_editor
 from passim.reader.views import ReaderImport
-from passim.reader.forms import UploadFileForm
+#from passim.reader.forms import UploadFileForm
 
 
 

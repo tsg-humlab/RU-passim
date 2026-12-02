@@ -52,7 +52,8 @@ import xml.etree.ElementTree as ElementTree
 # ======= imports from my own application ======
 from passim.settings import APP_PREFIX, MEDIA_DIR, WRITABLE_DIR
 from passim.utils import ErrHandle, RomanNumbers
-from passim.reader.forms import UploadFileForm, UploadFilesForm
+from passim.basic.forms import BasicUploadFilesForm, BasicUploadFileForm
+# from passim.reader.forms import UploadFileForm, UploadFilesForm
 from passim.seeker.models import Manuscript, SermonDescr, Status, SourceInfo, ManuscriptExt, Provenance, ProvenanceMan, \
     EqualGold, Signature, SermonGold, Project2, EqualGoldExternal, EqualGoldProject, EqualGoldLink, EqualGoldKeyword, \
     Library, Location, SermonSignature, Author, Feast, Daterange, Comment, Profile, MsItem, SermonHead, Origin, \
@@ -2526,7 +2527,7 @@ class ReaderImport(View):
     import_type = "undefined"
     sourceinfo_url = "undefined"
     username = ""
-    mForm = UploadFilesForm
+    mForm = BasicUploadFilesForm
     
     def post(self, request, pk=None):
         # A POST request means we are trying to SAVE something
@@ -5956,7 +5957,7 @@ class ReaderEqualGold(View):
     import_type = "undefined"
     sourceinfo_url = "undefined"
     username = ""
-    mForm = UploadFilesForm
+    mForm = BasicUploadFilesForm
 
     def custom_init(self):
         """Allow user to add code"""
